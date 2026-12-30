@@ -18,7 +18,7 @@ Design & Developed by www.zvyii.com
 
 4) PRICES (RATE LIST)
    All car prices are in app.js, in the list called CARS:
-     pl.h = 12 hrs price, pl.d = 24 hrs price, hr = price per hour (Willy Jeep)
+     pl.h = 12 hrs price, pl.d = 24 hrs price
    The rate list tables and car pages also show the prices as plain text for Google,
    so after changing a price, update the same number in the HTML pages too
    (index.html, cars.html, cars/<car>.html) — Find & Replace "₹1,800" etc.

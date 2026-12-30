@@ -7,7 +7,7 @@ const OWNER='917878183643', OWNER_TXT='78781 83643', BRAND='Rajasthan Historical
    The page POSTs {to, message, owner, ownerMessage}; your server sends the SMS. Never put an SMS API key in this file. */
 const SMS_ENDPOINT='';
 /* FLEET & RATES — every vehicle comes with our own driver (no self-drive). rate = ₹/km, minKm = minimum running km billed per day,
-   driverPerDay = driver bata (allowance) per day. hr = per-hour with-driver rate (Willy Jeep only). All rates are estimates —
+   driverPerDay = driver bata (allowance) per day. All rates are estimates —
    final fare, toll, permit & night charges are confirmed by us on call. */
 const quote=(c,km,days)=>{
  if(c.hr){const n=Math.max(1,Math.ceil(km||2));return{m:'hr',price:c.hr,n,rent:c.hr*n,driverAllow:0,total:c.hr*n,name:'Per hour · with driver',unit:'hour'}}
@@ -26,9 +26,8 @@ const CARS=[
  {id:'mini-bus-32',n:'Mini Bus (32 Seater)',cat:'Mini Bus',seats:32,bags:20,fuel:'Diesel',tr:'Manual',rate:40,minKm:250,driverPerDay:700,tag:'Group tours',d:'A 32-seater mini bus for bigger tour groups, office outings and wedding parties travelling together across Rajasthan and beyond.',f:['Driver included','Air conditioning','Comfortable high-back seats','Large luggage hold','PA system available']},
  {id:'luxury-bus-52',n:'Luxury Bus (52 Seater)',cat:'Luxury Bus',seats:52,bags:30,fuel:'Diesel',tr:'Manual',rate:65,minKm:250,driverPerDay:800,tag:'Big groups & schools',d:'A 52-seater luxury bus for large groups — school trips, corporate events and big family functions needing one vehicle for everyone.',f:['Driver included','Air conditioning','Pushback seats','Large luggage hold','PA system available']},
  {id:'volvo-bus-washroom',n:'Volvo Bus (Attached Washroom)',cat:'Luxury Bus',seats:45,bags:28,fuel:'Diesel',tr:'Automatic',rate:120,minKm:250,driverPerDay:900,tag:'Premium · Onboard washroom',d:'Our top-of-the-line Volvo coach with an attached washroom onboard — pushback seats, extra legroom and a smoother ride for long-distance group travel without a stop needed for the washroom.',f:['Driver included','Attached onboard washroom','Air conditioning','Pushback reclining seats','Extra legroom','PA system available']},
- {id:'willy-jeep',n:'Willy Jeep',cat:'Heritage',seats:4,bags:1,fuel:'Diesel',tr:'Manual',hr:1000,tag:'With driver only',d:'Classic open Willy Jeep, driven by our own driver — an old-school royal ride for Jaipur sightseeing, photo shoots, wedding entries and fun outings.',f:['Driver included','Classic open-top jeep','Great for photo shoots','Wedding & baraat entries','Jaipur sightseeing','Billed per hour']},
 ];
-const CATS=['All','Sedan','SUV','Tempo Traveller','Mini Bus','Luxury Bus','Heritage'];
+const CATS=['All','Sedan','SUV','Tempo Traveller','Mini Bus','Luxury Bus'];
 const minD=c=>c.hr?c.hr:Math.round((c.minKm||250)*c.rate+(c.driverPerDay||0)), priceTxt=c=>c.hr?`${inr(c.hr)}/hour`:`${inr(c.rate)}/km${c.cngRate?` (CNG ${inr(c.cngRate)}/km)`:''}`;
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -36,7 +35,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const byId=id=>CARS.find(c=>c.id===id);
-const WM={};
+/* checked, model-exact photos -- tried before the Wikipedia lead photo */
+const WM={'suv':['Suzuki Ertiga NC FL 1.5 GLX Hybrid Snow White Pearl.jpg'],'innova-crysta':['Toyota Innova Crysta 2.4 Z front right.jpg','Toyota Innova Crysta 2.4 Z side.jpg','Toyota Innova Crysta 2.4 Z rear left.jpg']};
 const wmName=f=>encodeURIComponent(f.replace(/ /g,'_'));
 const wmURL=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+wmName(f)+'?width=960';
 const wmPage=f=>'https://commons.wikimedia.org/wiki/File:'+wmName(f);
@@ -44,7 +44,7 @@ const wmPage=f=>'https://commons.wikimedia.org/wiki/File:'+wmName(f);
    Order for every picture: 1) your own file in images/ (cars: images/<car-id>.jpg, places: images/places/<place-id>.jpg)
    2) the lead photo of the matching Wikipedia article (free licence, credited on credits.html)  3) extra Wikimedia Commons photos.
    If none can load (e.g. offline), a plain coloured box with the name is shown. */
-const WIKI={'sedan':'Maruti Suzuki Dzire','suv':'Maruti Suzuki Ertiga','innova-crysta':'Toyota Innova Crysta','innova-hycross':'Toyota Innova Hycross','tempo-12':'Force Traveller','tempo-17':'Force Traveller','tempo-26':'Force Traveller','mini-bus-32':'Tata Starbus','luxury-bus-52':'Volvo B9R','volvo-bus-washroom':'Volvo B11R','willy-jeep':'Willys MB'};
+const WIKI={'sedan':'Maruti Suzuki Dzire','suv':'Suzuki Ertiga','innova-hycross':'Toyota Innova Hycross','tempo-12':'Force Traveller','tempo-17':'Force Traveller','tempo-26':'Force Traveller','mini-bus-32':'Tata Starbus','luxury-bus-52':'Volvo B9R','volvo-bus-washroom':'Volvo B11R'};
 const PLACES={jaipur:'Jaipur','amer':'Amer Fort','old-city':'Hawa Mahal','nahargarh':'Nahargarh Fort','khatu-shyam':'Khatu Shyam Temple','pushkar':'Pushkar Lake','ranthambore':'Ranthambore National Park','salasar':'Salasar Balaji Temple','agra':'Taj Mahal','delhi':'India Gate','chittorgarh':'Chittor Fort','jodhpur':'Mehrangarh','udaipur':'Lake Pichola','mount-abu':'Nakki Lake','jaisalmer':'Jaisalmer Fort','city-palace':'City Palace, Jaipur','desert':'Thar Desert',
  /* ---- all-India destinations ---- */
  'amritsar':'Golden Temple','rishikesh':'Rishikesh','shimla':'Shimla','manali':'Manali, Himachal Pradesh','leh':'Leh','varanasi':'Varanasi',
@@ -114,11 +114,13 @@ const MAP_PINS=[
  {id:'madurai',x:33.7,y:87.9},{id:'kerala',x:27.8,y:89.2},{id:'kolkata',x:67.8,y:47.5},{id:'darjeeling',x:67.6,y:32.3},
  {id:'konark',x:60.3,y:56.2},{id:'puri',x:60.3,y:57.8},{id:'andaman',x:82.4,y:82.5},
 ];
-const keyTitle=k=>{const [t,id]=k.split(':');return t==='car'?WIKI[id]:PLACES[id]};
+const keyTitles=k=>{const [t,id]=k.split(':');const v=t==='car'?WIKI[id]:PLACES[id];return v?(Array.isArray(v)?v:[v]):[]};
 function probe(u){return new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>40);im.onerror=()=>r(false);im.src=u})}
 async function wikiLoad(){
- const titles=[...new Set([...Object.values(WIKI),...Object.values(PLACES)])];
- const cache=store.get('rajasthan-historical-tour_wiki_v1',null);
+ const titles=[...new Set([...Object.values(WIKI),...Object.values(PLACES)].flat())];
+ const cache=store.get('rajasthan-historical-tour_wiki_v2',null);
+ // only a title that previously resolved to a real image counts as "cached" -- a title with no
+ // image yet is retried on the next visit instead of being stuck on a stale miss for days.
  if(cache&&Date.now()-cache.t<3*864e5&&titles.every(t=>t in cache.m))return cache.m;
  const m={};let ok=false;
  for(let i=0;i<titles.length;i+=45){const part=titles.slice(i,i+45);
@@ -126,11 +128,11 @@ async function wikiLoad(){
    const j=await r.json(),q=j.query||{},fwd={},byT={};ok=true;
    (q.normalized||[]).forEach(n=>fwd[n.from]=n.to);(q.redirects||[]).forEach(n=>fwd[n.from]=n.to);
    Object.values(q.pages||{}).forEach(p=>{if(p.thumbnail)byT[p.title]={s:p.thumbnail.source,f:p.pageimage}});
-   part.forEach(t=>{let x=t,g=0;while(fwd[x]&&g++<4)x=fwd[x];m[t]=byT[x]||null});
+   part.forEach(t=>{let x=t,g=0;while(fwd[x]&&g++<4)x=fwd[x];if(byT[x])m[t]=byT[x]});
   }catch(e){}
  }
- if(ok)store.set('rajasthan-historical-tour_wiki_v1',{t:Date.now(),m});
- return m;
+ if(ok)store.set('rajasthan-historical-tour_wiki_v2',{t:Date.now(),m:{...(cache&&cache.m||{}),...m}});
+ return {...(cache&&cache.m||{}),...m};
 }
 let WP=null;const RES={};
 function resolve(k){
@@ -139,9 +141,21 @@ function resolve(k){
   const [t,id]=k.split(':');
   const local=`${B}images/${t==='car'?'':'places/'}${id}.jpg`;
   if(await probe(local))return{s:local};
-  WP=WP||wikiLoad();const m=await WP,w=m[keyTitle(k)];
-  if(w&&await probe(w.s))return w;
   if(t==='car')for(const f of (WM[id]||[])){const u=wmURL(f);if(await probe(u))return{s:u,f}}
+  WP=WP||wikiLoad();const m=await WP;
+  for(const title of keyTitles(k)){
+   let w=m[title];
+   if(!w){
+    /* per-title REST summary lookup -- a different Wikipedia endpoint from the bulk
+       pageimages query above; not batched, so it sometimes finds a lead image the
+       bulk query missed for a particular article. */
+    try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')));
+     const j=await r.json();
+     if(j&&j.thumbnail&&j.thumbnail.source)w={s:j.thumbnail.source};
+    }catch(e){}
+   }
+   if(w&&await probe(w.s))return w;
+  }
   return null})();
 }
 const ph=(k,label,cls)=>`<div class="pimg ${cls||''}" data-photo="${k}" data-alt="${esc(label)}"><span>${esc(label)}</span></div>`;
@@ -149,13 +163,12 @@ const ph=(k,label,cls)=>`<div class="pimg ${cls||''}" data-photo="${k}" data-alt
    never shows a blank box even if the live Wikipedia photo fetch above can't run
    (e.g. opened as a local file, or no internet reaching Wikipedia). */
 const CAT_ICON={
- 'Sedan':'<svg viewBox="0 0 205 70"><path d="M10 40 L25 40 L40 15 Q55 2 80 2 L130 2 Q150 2 160 15 L180 40 L195 40" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 40 L10 55 L195 55 L195 40" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="55" r="14" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="155" cy="55" r="14" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
- 'SUV':'<svg viewBox="0 0 210 75"><path d="M5 45 L15 45 L25 10 L180 10 L200 45 L205 45" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 45 L5 60 L205 60 L205 45" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 10 L35 45 M70 10 L75 45 M120 10 L125 45" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="60" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="165" cy="60" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
- 'Tempo Traveller':'<svg viewBox="0 0 210 75"><path d="M5 60 L5 25 Q5 15 18 15 L190 15 Q205 15 205 30 L205 60" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 60 L205 60" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 15 L40 60 M95 15 L95 60 M150 15 L150 60" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="60" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="165" cy="60" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
- 'Mini Bus':'<svg viewBox="0 0 225 80"><path d="M5 65 L5 20 Q5 8 20 8 L205 8 Q220 8 220 22 L220 65" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 65 L220 65" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 8 L35 65 M75 8 L75 65 M115 8 L115 65 M155 8 L155 65 M195 8 L195 65" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="65" r="16" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="185" cy="65" r="16" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
- 'Heritage':'<svg viewBox="0 0 205 65"><path d="M4 50 L4 20 L50 20 L50 6 L150 6 L150 30 L198 30 L198 50" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 50 L198 50" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 20 L50 50 M110 6 L110 50" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="50" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="160" cy="50" r="15" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="175" cy="30" r="10" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>'};
+ 'Sedan':'<svg viewBox="0 0 270 190"><ellipse cx="135" cy="145" rx="95" ry="10" fill="#000" opacity=".28"/><g transform="translate(35,55)" fill="#fca311"><path d="M0 70 Q0 55 15 55 L35 55 L55 20 Q65 8 85 8 L150 8 Q172 8 182 22 L200 55 L220 55 Q235 55 235 70 L235 85 L0 85 Z"/><path d="M60 55 L75 22 L148 22 L170 55 Z" fill="#13203b"/></g><circle cx="95" cy="143" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="215" cy="143" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
+ 'SUV':'<svg viewBox="0 0 270 190"><ellipse cx="135" cy="150" rx="100" ry="10" fill="#000" opacity=".28"/><g transform="translate(25,40)" fill="#fca311"><path d="M0 90 Q0 75 15 75 L25 75 L35 25 Q40 12 58 12 L178 12 Q196 12 206 28 L222 75 L230 75 Q245 75 245 90 L245 100 L0 100 Z"/><path d="M42 75 L50 25 L95 25 L95 75 Z M105 75 L105 25 L150 25 L158 75 Z" fill="#13203b"/></g><circle cx="95" cy="158" r="21" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="215" cy="158" r="21" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
+ 'Tempo Traveller':'<svg viewBox="0 0 270 190"><ellipse cx="135" cy="152" rx="105" ry="10" fill="#000" opacity=".28"/><g transform="translate(20,35)" fill="#fca311"><path d="M0 95 L0 40 Q0 20 22 20 L205 20 Q230 20 230 44 L230 95 L245 95 Q250 95 250 103 L250 108 L0 108 Z"/><path d="M50 20 L50 95 L95 95 L95 20 Z M115 20 L115 95 L160 95 L160 20 Z M180 20 L180 95 L210 95 L210 44 Q210 20 190 20 Z" fill="#13203b"/></g><circle cx="80" cy="160" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="220" cy="160" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>',
+ 'Mini Bus':'<svg viewBox="0 0 270 190"><ellipse cx="135" cy="152" rx="110" ry="10" fill="#000" opacity=".28"/><g transform="translate(15,30)" fill="#fca311"><path d="M0 100 L0 35 Q0 15 24 15 L216 15 Q240 15 240 38 L240 100 L255 100 Q260 100 260 108 L260 112 L0 112 Z"/><path d="M30 15 L30 100 L62 100 L62 15 Z M80 15 L80 100 L112 100 L112 15 Z M130 15 L130 100 L162 100 L162 15 Z M180 15 L180 100 L212 100 L212 15 Z" fill="#13203b"/></g><circle cx="75" cy="164" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/><circle cx="225" cy="164" r="20" fill="#13203b" stroke="#fca311" stroke-width="6"/></svg>'};
 CAT_ICON['Luxury Bus']=CAT_ICON['Mini Bus'];
-const PLACE_ICON='<svg viewBox="0 0 100 60"><path d="M20 50 L20 25 Q20 5 50 5 Q80 5 80 25 L80 50 Z" fill="#fca311"/><rect height="10" width="100" x="0" y="50" fill="#fca311"/><circle cx="50" cy="0" fill="#fca311" r="4"/></svg>';
+const PLACE_ICON='<svg viewBox="0 0 270 190"><circle cx="205" cy="55" r="30" fill="#fca311" opacity=".9"/><path d="M0 150 Q60 130 135 148 T270 140 V190 H0 Z" fill="#17244a"/><g fill="#0d1526"><path d="M70 150 L70 95 Q70 72 92 72 L178 72 Q200 72 200 95 L200 150 Z"/><path d="M92 72 q0 -22 16 -22 q16 0 16 22 Z"/><path d="M128 72 q0 -22 16 -22 q16 0 16 22 Z"/><path d="M164 72 q0 -22 16 -22 q16 0 16 22 Z"/></g><g fill="#fca311"><circle cx="108" cy="100" r="3"/><circle cx="135" cy="100" r="3"/><circle cx="162" cy="100" r="3"/><circle cx="100" cy="122" r="3"/><circle cx="127" cy="122" r="3"/><circle cx="154" cy="122" r="3"/><circle cx="181" cy="122" r="3"/></g></svg>';
 function catIcon(k){const [t,id]=k.split(':');if(t==='car'){const c=CARS.find(x=>x.id===id);return (c&&CAT_ICON[c.cat])||CAT_ICON.Sedan}return PLACE_ICON}
 function fill(root){(root||document).querySelectorAll('[data-photo]:not([data-f])').forEach(el=>{el.dataset.f=1;const done=()=>{el.classList.add('none');el.insertAdjacentHTML('beforeend',catIcon(el.dataset.photo))};resolve(el.dataset.photo).then(r=>{if(!r){done();return}
  const im=new Image();im.alt=el.dataset.alt||'';im.decoding='async';im.onload=()=>{el.classList.add('has');im.classList.add('on')};im.onerror=done;im.src=r.s;el.appendChild(im)}).catch(done)})}
@@ -166,10 +179,10 @@ const fileLink=f=>'https://en.wikipedia.org/wiki/File:'+wmName(f);
 async function carPhotos(c){
  const out=[],seen=new Set(),add=p=>{const k=p.f?wmName(p.f).toLowerCase():p.s;if(seen.has(k))return;seen.add(k);out.push(p)};
  const r=await resolve('car:'+c.id);if(r)add(r);
- try{
+ if(WIKI[c.id])try{
   const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=80&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=1200&titles='+encodeURIComponent(WIKI[c.id]);
   const j=await (await fetch(u)).json();
-  Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&/jpe?g|png|webp/.test(p.imageinfo[0].mime||'')&&p.imageinfo[0].width>=640&&!/logo|icon|emblem|badge|map|flag|chart|diagram|crash|ncap|engine|wordmark|commons|wiki|signature|graph/i.test(p.title))
+  Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&/jpe?g|png|webp/.test(p.imageinfo[0].mime||'')&&p.imageinfo[0].width>=640&&(c.id!=='innova-hycross'||/zenix|hycross/i.test(p.title))&&!/logo|icon|emblem|badge|map|flag|chart|diagram|crash|ncap|engine|wordmark|commons|wiki|signature|graph/i.test(p.title))
   .map(p=>{const f=p.title.replace(/^File:/,''),y=+((f.match(/(?:19|20)\d\d/)||[0])[0]);let sc=0;if(/india/i.test(f))sc+=3;if(y>=2020)sc+=2;else if(y>=2016)sc+=1;else if(y&&y<2012)sc-=3;if(/interior|dashboard|cabin|seats?\b|boot|trunk/i.test(f))sc-=1;if(/rear/i.test(f))sc-=.5;return{s:p.imageinfo[0].thumburl||p.imageinfo[0].url,f,sc}})
   .sort((a,b)=>b.sc-a.sc).forEach(p=>{if(out.length<5)add(p)});
  }catch(e){}

@@ -1,7 +1,7 @@
 /* Rajasthan Historical Tour — service worker (offline support + installable app)
    Design & Developed by www.zvyii.com
    After changing any file, raise VERSION so phones pick up the new files. */
-const VERSION = 'rajasthan-historical-tour-v2.0.0';
+const VERSION = 'rajasthan-historical-tour-v2.1.0';
 const CORE = `${VERSION}-core`, PAGES = `${VERSION}-pages`, IMG = `${VERSION}-img`, API = `${VERSION}-api`;
 const PRECACHE = [
   './', 'index.html', 'cars.html', 'booking.html', 'saved.html', 'contact.html', 'destinations.html', 'tours.html', 'services.html',
@@ -58,7 +58,7 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') return e.respondWith(page(req));
   if (url.origin === location.origin) return e.respondWith(staleWhileRevalidate(req, CORE));
   if (/(^|\.)wikipedia\.org$/.test(url.hostname) && url.pathname.includes('/api.php')) return e.respondWith(networkFirst(req, API));
-  if (/upload\.wikimedia\.org|commons\.wikimedia\.org|fonts\.(googleapis|gstatic)\.com/.test(url.hostname))
+  if (/(?:upload|thumb)\.wikimedia\.org|commons\.wikimedia\.org|fonts\.(googleapis|gstatic)\.com/.test(url.hostname))
     return e.respondWith(staleWhileRevalidate(req, IMG, 150));
 });
 

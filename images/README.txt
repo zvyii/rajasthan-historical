@@ -11,7 +11,6 @@ tempo-26.jpg               Tempo Traveller 26 Seater
 mini-bus-32.jpg            Mini Bus 32 Seater
 luxury-bus-52.jpg          Luxury Bus 52 Seater
 volvo-bus-washroom.jpg     Volvo Bus with attached washroom (45 seater)
-willy-jeep.jpg             Willy Jeep (4 seater, with driver)
 
 Tip: landscape photo, vehicle side or front-angle, about 1200 x 700 px. Photos of your own fleet look best.
 Place photos go in images/places/ (e.g. amer.jpg, nahargarh.jpg).
