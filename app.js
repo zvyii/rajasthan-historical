@@ -104,15 +104,41 @@ const DEST_INFO={
 };
 /* India map pin positions, pre-projected (Web Mercator) onto the OSM embed bbox 68,6,98,36 */
 const MAP_PINS=[
- {id:'amer',x:26.2,y:32.5},{id:'old-city',x:26.1,y:32.7},{id:'nahargarh',x:26.1,y:32.6},{id:'khatu-shyam',x:25.0,y:30.3},
- {id:'pushkar',x:21.8,y:34.2},{id:'ranthambore',x:28.3,y:35.8},{id:'salasar',x:22.9,y:29.2},{id:'chittorgarh',x:22.1,y:39.6},
- {id:'jodhpur',x:16.7,y:34.8},{id:'udaipur',x:18.9,y:40.6},{id:'mount-abu',x:15.7,y:40.6},{id:'jaisalmer',x:9.7,y:32.7},
- {id:'agra',x:33.5,y:31.8},{id:'delhi',x:30.7,y:26.8},{id:'amritsar',x:22.9,y:16.2},{id:'shimla',x:30.6,y:18.0},
- {id:'manali',x:30.6,y:13.9},{id:'leh',x:31.9,y:6.9},{id:'rishikesh',x:34.2,y:21.6},{id:'varanasi',x:49.9,y:38.2},
- {id:'khajuraho',x:39.7,y:39.8},{id:'sanchi',x:32.5,y:44.3},{id:'mumbai',x:16.1,y:59.3},{id:'goa',x:19.4,y:70.4},
- {id:'ajanta',x:25.7,y:54.0},{id:'ellora',x:23.9,y:56.4},{id:'hampi',x:28.2,y:70.8},{id:'mysore',x:28.9,y:80.4},
- {id:'madurai',x:33.7,y:87.9},{id:'kerala',x:27.8,y:89.2},{id:'kolkata',x:67.8,y:47.5},{id:'darjeeling',x:67.6,y:32.3},
- {id:'konark',x:60.3,y:56.2},{id:'puri',x:60.3,y:57.8},{id:'andaman',x:82.4,y:82.5},
+ {"id": "amer", "n": "Amer Fort", "x": 28.2, "y": 37.7},
+ {"id": "old-city", "n": "Jaipur", "x": 28.1, "y": 37.9, "m": 1, "s": "l"},
+ {"id": "nahargarh", "n": "Nahargarh", "x": 28.0, "y": 37.9},
+ {"id": "khatu-shyam", "n": "Khatu Shyam Ji", "x": 27.0, "y": 35.7},
+ {"id": "pushkar", "n": "Ajmer & Pushkar", "x": 24.0, "y": 39.3},
+ {"id": "ranthambore", "n": "Ranthambore", "x": 30.2, "y": 40.7},
+ {"id": "salasar", "n": "Salasar Balaji", "x": 25.1, "y": 34.8},
+ {"id": "chittorgarh", "n": "Chittorgarh", "x": 24.3, "y": 44.2},
+ {"id": "jodhpur", "n": "Jodhpur", "x": 19.2, "y": 39.9, "m": 1, "s": "l"},
+ {"id": "udaipur", "n": "Udaipur", "x": 21.3, "y": 45.1, "m": 1, "s": "b"},
+ {"id": "mount-abu", "n": "Mount Abu", "x": 18.2, "y": 45.1},
+ {"id": "jaisalmer", "n": "Jaisalmer", "x": 12.5, "y": 37.9, "m": 1, "s": "t"},
+ {"id": "agra", "n": "Agra", "x": 35.1, "y": 37.1, "m": 1},
+ {"id": "delhi", "n": "Delhi", "x": 32.5, "y": 32.6, "m": 1},
+ {"id": "amritsar", "n": "Amritsar", "x": 25.1, "y": 22.9, "m": 1, "s": "l"},
+ {"id": "shimla", "n": "Shimla", "x": 32.3, "y": 24.6},
+ {"id": "manali", "n": "Manali", "x": 32.4, "y": 20.9, "m": 1},
+ {"id": "leh", "n": "Leh-Ladakh", "x": 33.6, "y": 14.5, "m": 1},
+ {"id": "rishikesh", "n": "Rishikesh", "x": 35.8, "y": 27.9, "m": 1},
+ {"id": "varanasi", "n": "Varanasi", "x": 50.7, "y": 42.9, "m": 1},
+ {"id": "khajuraho", "n": "Khajuraho", "x": 41.0, "y": 44.4, "m": 1, "s": "l"},
+ {"id": "sanchi", "n": "Sanchi", "x": 34.1, "y": 48.5, "m": 1},
+ {"id": "mumbai", "n": "Mumbai", "x": 18.6, "y": 62.1, "m": 1, "s": "l"},
+ {"id": "goa", "n": "Goa", "x": 21.8, "y": 72.1, "m": 1, "s": "l"},
+ {"id": "hampi", "n": "Hampi", "x": 30.1, "y": 72.6, "m": 1},
+ {"id": "mysore", "n": "Mysore", "x": 30.7, "y": 81.3, "m": 1},
+ {"id": "madurai", "n": "Madurai", "x": 35.3, "y": 88.1, "m": 1},
+ {"id": "kerala", "n": "Kerala", "x": 29.7, "y": 89.2, "m": 1, "s": "l"},
+ {"id": "kolkata", "n": "Kolkata", "x": 67.7, "y": 51.3, "m": 1},
+ {"id": "darjeeling", "n": "Darjeeling", "x": 67.4, "y": 37.6, "m": 1},
+ {"id": "konark", "n": "Konark", "x": 60.6, "y": 59.3},
+ {"id": "andaman", "n": "Andaman", "x": 81.5, "y": 83.2, "m": 1, "s": "l"},
+ {"id": "ajanta", "n": "Ajanta Caves", "x": 27.7, "y": 57.3},
+ {"id": "ellora", "n": "Ellora Caves", "x": 26.0, "y": 58.9, "m": 1, "s": "l"},
+ {"id": "puri", "n": "Puri", "x": 59.7, "y": 59.5, "m": 1}
 ];
 const keyTitles=k=>{const [t,id]=k.split(':');const v=t==='car'?WIKI[id]:PLACES[id];return v?(Array.isArray(v)?v:[v]):[]};
 function probe(u){return new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>40);im.onerror=()=>r(false);im.src=u})}
@@ -207,14 +233,17 @@ function lightbox(list,start,alt){
  requestAnimationFrame(()=>{s.scrollLeft=s.clientWidth*start;lb._upd();lb.querySelector('.lbx').focus()});
 }
 
-/* ---------- India map (OSM embed + projected pins) ---------- */
+/* ---------- India map (our own images/india-map.svg + pins placed on it; nothing loads from another website) ---------- */
 function renderIndiaMap(root,linkBase){
  linkBase=linkBase||'';
  const box=root.querySelector('.pins');if(!box)return;
- box.innerHTML=MAP_PINS.map(p=>{const reg=PLACE_REGION[p.id]||'raj',label=PLACES[p.id]||p.id,title=DEST_INFO[p.id]?DEST_INFO[p.id].tag.split(' · ')[0]:label;
-  return `<a class="pin" style="left:${p.x}%;top:${p.y}%;--c:${REGION_COLOR[reg]}" href="${linkBase}#${p.id}" data-pin="${p.id}" title="${esc(label)}"><i></i><b>${esc(label.split(',')[0].split(' — ')[0])}</b></a>`}).join('');
- const leg=root.querySelector('.imapLegend');
- if(leg)leg.innerHTML=Object.keys(REGIONS).map(r=>`<span style="--c:${REGION_COLOR[r]}"><i></i>${REGIONS[r]}</span>`).join('');
+ const regOf=p=>PLACE_REGION[p.id]||'raj';
+ box.innerHTML=MAP_PINS.map(p=>`<a class="pin${p.m?' mj':''}${p.s?' s-'+p.s:''}" style="left:${p.x}%;top:${p.y}%;--c:${REGION_COLOR[regOf(p)]}" href="${linkBase}#${p.id}" data-pin="${p.id}" aria-label="${esc(p.n)}"><i></i><b>${esc(p.n)}</b></a>`).join('');
+ const leg=root.querySelector('.imapLegend');if(!leg)return;
+ leg.innerHTML=Object.keys(REGIONS).map(r=>`<div class="lgd" style="--c:${REGION_COLOR[r]}"><h3><i></i>${REGIONS[r]}</h3><p>${MAP_PINS.filter(p=>regOf(p)===r).map(p=>`<a href="${linkBase}#${p.id}" data-go="${p.id}">${esc(p.n)}</a>`).join('')}</p></div>`).join('');
+ const hot=(e,on)=>{const a=e.target.closest('[data-go]');if(!a)return;const pin=box.querySelector(`[data-pin="${a.dataset.go}"]`);if(pin)pin.classList.toggle('hot',on)};
+ leg.addEventListener('mouseover',e=>hot(e,true));leg.addEventListener('mouseout',e=>hot(e,false));
+ leg.addEventListener('focusin',e=>hot(e,true));leg.addEventListener('focusout',e=>hot(e,false));
 }
 $$('.imapBox').forEach(box=>renderIndiaMap(box.closest('.imap')||box,box.dataset.base||''));
 

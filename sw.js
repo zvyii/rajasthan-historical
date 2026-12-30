@@ -1,11 +1,11 @@
 /* Rajasthan Historical Tour — service worker (offline support + installable app)
    Design & Developed by www.zvyii.com
    After changing any file, raise VERSION so phones pick up the new files. */
-const VERSION = 'rajasthan-historical-tour-v2.1.0';
+const VERSION = 'rajasthan-historical-tour-v2.2.0';
 const CORE = `${VERSION}-core`, PAGES = `${VERSION}-pages`, IMG = `${VERSION}-img`, API = `${VERSION}-api`;
 const PRECACHE = [
   './', 'index.html', 'cars.html', 'booking.html', 'saved.html', 'contact.html', 'destinations.html', 'tours.html', 'services.html',
-  'about.html', 'reviews.html', 'faq.html', 'offline.html', 'style.css', 'app.js', 'manifest.webmanifest',
+  'about.html', 'reviews.html', 'faq.html', 'offline.html', 'style.css?v=2.2.0', 'app.js?v=2.2.0', 'images/india-map.svg', 'manifest.webmanifest',
   'logo-box.png', 'logo.png', 'favicon.ico', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
